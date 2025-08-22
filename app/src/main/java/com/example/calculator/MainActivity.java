@@ -84,7 +84,7 @@ public class MainActivity extends AppCompatActivity {
         });
         mainBinding.add.setOnClickListener(v -> {
 
-            if(!operator){ // this means that previously no operator should be pressed
+            if(!operator && !dot){ // this means that previously no operator should be pressed
 
                 if(number== null){
 
@@ -96,11 +96,12 @@ public class MainActivity extends AppCompatActivity {
             }
             mainBinding.textViewresult.setText(number);
             operator=true;
+            dot = true;
         });
 
         mainBinding.divide.setOnClickListener(v -> {
 
-            if(!operator){ // this means that previously no operator should be pressed
+            if(!operator && !dot){ // this means that previously no operator should be pressed
 
                 if(number== null){
 
@@ -112,10 +113,11 @@ public class MainActivity extends AppCompatActivity {
             }
             mainBinding.textViewresult.setText(number);
             operator=true;
+            dot = true;
         });
         mainBinding.minus.setOnClickListener(v -> {
 
-            if(!operator){ // this means that previously no operator should be pressed
+            if(!operator &&  !dot){ // this means that previously no operator should be pressed
 
                 if(number== null){
 
@@ -127,10 +129,11 @@ public class MainActivity extends AppCompatActivity {
             }
             mainBinding.textViewresult.setText(number);
             operator=true;
+            dot = true;
         });
         mainBinding.multi.setOnClickListener(v -> {
 
-            if(!operator){ // this means that previously no operator should be pressed
+            if(!operator && !dot) { // this means that previously no operator should be pressed
 
                 if(number== null){
 
@@ -142,6 +145,7 @@ public class MainActivity extends AppCompatActivity {
             }
             mainBinding.textViewresult.setText(number);
             operator=true;
+            dot = true;
 
         });
 
@@ -157,8 +161,9 @@ public class MainActivity extends AppCompatActivity {
                 mainBinding.textViewresult.setText(number);
                 dot=true;
 operator = true;
+
         });
-        //
+
 
         //method called on number clicked write necessary code and call this in click button of buttons
 public void onNumberClicked(String Clickednumber){
@@ -188,4 +193,4 @@ public void onNumberClicked(String Clickednumber){
         dot = true;
     }
 
-}
+        }
