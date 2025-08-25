@@ -42,4 +42,6 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
+    implementation(libs.mxparser)
+  //  implementation("org.mariuszgromada.math:MathParser.org-mXparser:6.1.0")
 }
