@@ -101,13 +101,20 @@ String result ="";
                 if (number == null) {
 
                     number = "0+";
-                } else {
+                } else if(buttonequalscontrol){
+                    number= result+ "+";
+                }
+
+
+
+                else {
                     number += "+";
                 }
             }
             mainBinding.textViewresult.setText(number);
             operator = true;
             dot = true;
+            buttonequalscontrol= false;
         });
 
         mainBinding.divide.setOnClickListener(v -> {
@@ -117,7 +124,8 @@ String result ="";
                 if (number == null) {
 
                     number = "0/";
-                } else {
+                } else if(buttonequalscontrol){
+                    number= result+ "/";}else {
                     number += "/";
                 }
             }
@@ -132,7 +140,9 @@ String result ="";
                 if (number == null) {
 
                     number = "0-";
-                } else {
+                } else if(buttonequalscontrol){
+                    number= result+ "+";}
+                else {
                     number += "-";
                 }
             }
@@ -147,14 +157,15 @@ String result ="";
                 if (number == null) {
 
                     number = "0*";
+                } else if (buttonequalscontrol) {
+                    number = result + "+";
                 } else {
                     number += "*";
                 }
+                mainBinding.textViewresult.setText(number);
+                operator = true;
+                dot = true;
             }
-            mainBinding.textViewresult.setText(number);
-            operator = true;
-            dot = true;
-
         });
 
         mainBinding.dot.setOnClickListener(v -> {
@@ -260,7 +271,8 @@ String result ="";
             buttonequalscontrol=true;
             dot= false;
             operator=false;
-            count
+            openbracket= 0;
+            closebracket= 0;
 
         });
 
@@ -288,7 +300,7 @@ String result ="";
     }
 
     private void onParClicked(String ClickedPar) {
-        if (number == null) {
+        if (number == null || buttonequalscontrol) {
             number = ClickedPar;
 
         } else {
@@ -296,6 +308,7 @@ String result ="";
         }
         mainBinding.textViewresult.setText(number);
         dot = true;
+        buttonequalscontrol=false;
 
     }
 
@@ -303,7 +316,7 @@ String result ="";
     private void onNumberClicked(String Clickednumber) {
 
 
-            if (number == null) {
+            if (number == null || buttonequalscontrol) {
                 number = Clickednumber;
 
             } else {
@@ -312,6 +325,7 @@ String result ="";
             mainBinding.textViewresult.setText(number);
             operator = false;
             dot = false;
+            buttonequalscontrol=false;
         }
 }
 
